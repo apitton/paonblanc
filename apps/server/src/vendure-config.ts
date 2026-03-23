@@ -7,6 +7,7 @@ import {
 } from '@vendure/core';
 import { defaultEmailHandlers, EmailPlugin, FileBasedTemplateLoader } from '@vendure/email-plugin';
 import { AssetServerPlugin } from '@vendure/asset-server-plugin';
+// @ts-ignore
 import { DashboardPlugin } from '@vendure/dashboard/plugin';
 import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
 import 'dotenv/config';
@@ -47,7 +48,7 @@ export const config: VendureConfig = {
         password: process.env.DB_PASSWORD,
         database: process.env.DB_NAME,
         ssl: {rejectUnauthorized: false},
-        migrations: [path.join(__dirname, '../migrations/*.ts')],
+        migrations: [path.join(__dirname, '../migrations/*.js')],
         },
     paymentOptions: {
         paymentMethodHandlers: [dummyPaymentHandler],
